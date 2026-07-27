@@ -6,8 +6,10 @@ export default function ConfidenceGauge({ conf }) {
   const b = band(conf, T);
   const cells = 10, filled = Math.round((conf / 100) * cells);
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-      <div style={{ display: "flex", gap: 2.5 }}>
+    <div role="meter" aria-valuenow={conf} aria-valuemin={0} aria-valuemax={100}
+      aria-label={`Confidence ${conf} percent, ${b.label.toLowerCase()}`}
+      style={{ display: "flex", alignItems: "center", gap: 8 }}>
+      <div aria-hidden="true" style={{ display: "flex", gap: 2.5 }}>
         {Array.from({ length: cells }).map((_, i) => (
           <div key={i} style={{
             width: 5, height: 14, borderRadius: 2,

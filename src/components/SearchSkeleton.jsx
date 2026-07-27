@@ -7,7 +7,7 @@ export default function SearchSkeleton({ compact }) {
     <div style={{ height: 12, width: w, borderRadius: 6, background: T.panelSunken }} />
   );
   return (
-    <div style={{
+    <div role="status" aria-live="polite" style={{
       border: `1px solid ${T.line}`, borderRadius: radius.lg, background: T.panel,
       padding: compact ? "18px" : "20px", boxShadow: T.shadowSm,
     }}>

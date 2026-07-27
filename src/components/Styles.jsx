@@ -25,7 +25,10 @@ export default function Styles() {
       .gp-scroll::-webkit-scrollbar-thumb { background: ${T.faint}55; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
       .gp-scroll::-webkit-scrollbar-track { background: transparent; }
       .gp-hover:hover { background: ${T.panelSunken}; }
-      @media (prefers-reduced-motion: reduce) { .gp-passage-hit, .gp-card, .gp-spin { animation: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .gp-passage-hit, .gp-card, .gp-spin, .gp-shimmer { animation: none; }
+        .gp-btn, .gp-input { transition: none; }
+      }
     `}</style>
   );
 }

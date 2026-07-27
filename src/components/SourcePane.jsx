@@ -29,9 +29,9 @@ export default function SourcePane({ doc, activeIndex, onClose }) {
             <div style={{ fontSize: 10.5, color: T.faint, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{doc.entityScope}</div>
           )}
         </div>
-        <button className="gp-btn gp-focus gp-hover" onClick={onClose}
+        <button className="gp-btn gp-focus gp-hover" onClick={onClose} aria-label="Close source viewer"
           style={{ background: T.panelSunken, color: T.sub, width: 26, height: 26, borderRadius: radius.pill, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-          <X size={14} />
+          <X size={14} aria-hidden="true" />
         </button>
       </div>
       <div className="gp-scroll" style={{ overflowY: "auto", padding: 14, flex: 1 }}>

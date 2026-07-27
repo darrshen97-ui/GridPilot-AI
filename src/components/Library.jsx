@@ -106,6 +106,7 @@ export default function Library({ role, docs, onAddSource }) {
         <div style={{ position: "relative", flex: "1 1 260px", maxWidth: 360 }}>
           <SearchIcon size={14} color={T.faint} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)" }} />
           <input className="gp-input gp-focus" value={filter} onChange={(e) => setFilter(e.target.value)}
+            type="search" aria-label="Filter documents" maxLength={120}
             placeholder="Filter by title, ID, or category..."
             style={{
               width: "100%", fontFamily: T.sans, fontSize: 13.5, padding: "9px 12px 9px 32px",

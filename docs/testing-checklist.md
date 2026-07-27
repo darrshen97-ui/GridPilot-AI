@@ -122,16 +122,16 @@ Repeat with the toggle set to **dark**, confirm no unreadable text or broken con
 
 ## 9. Mobile / narrow-viewport layout
 
-> **Known gap, confirmed by direct testing at 390×844 (iPhone-sized viewport):** the app currently has **no responsive breakpoints**. The 252px sidebar is fixed-width and never collapses, and the desktop search view's two-column grid (answer + source pane) does not stack into one column. At phone width this produces overlapping header text, a search input with the "Ask" button pushed off-screen/covered, and cramped example-prompt cards with wrapped, hard-to-read text. This is not yet a "test to confirm it works" section — it's a known-broken area to size and prioritize.
+> **Status: FIXED and verified** (see `docs/testing-report.md` §2.1). The app now has two responsive breakpoints: ≤980px switches the sidebar to a hamburger-triggered slide-over drawer, and ≤700px stacks the two-pane search into a single column. Items below are now regular test items.
 
-| # | Item | Steps | Expected today | Needed for launch |
+| # | Item | Steps | Expected result | ☐ |
 |---|---|---|---|---|
-| 9.1 | Sidebar at ≤430px width | Resize/emulate a phone viewport | Sidebar stays full fixed width, squeezing content pane to near-unusable width | Sidebar should collapse to an icon rail, a bottom tab bar, or a slide-over drawer |
-| 9.2 | Search bar at phone width | Same | Ask button is visually crowded/overlapped by the content header on some roles (observed in Field mode) | Search bar and button must remain fully visible and tappable |
-| 9.3 | Two-pane desktop search at phone width | Search as Protection/Compliance on a phone viewport | Both the answer card and source pane compress into unreadably narrow columns | Should stack vertically: answer above, source pane below (or accessed via a modal/sheet) |
-| 9.4 | Field mode at phone width | Search as Field Crew on a phone viewport | Cards and banner text wrap awkwardly in the constrained column | Field mode is the closest to mobile-ready already — verify padding/margins once the sidebar issue (9.1) is fixed |
-| 9.5 | Touch target sizing | Any phone-width view | Not yet verified | Buttons/pills should meet a ~44×44pt minimum tap target once layout is fixed |
-| 9.6 | Landscape phone / small tablet (~700–900px) | Resize to tablet width | Not yet verified — likely a partial break given the fixed sidebar + grid | Define a breakpoint where the two-column search either stays or stacks |
+| 9.1 | Sidebar at ≤980px width | Resize/emulate a narrow viewport | Sidebar hidden; hamburger button appears in header; tapping it slides the nav in over a dimmed scrim | ☐ |
+| 9.2 | Drawer dismissal | Open drawer, then: tap scrim / press Escape / pick a nav item / tap × | All four paths close the drawer | ☐ |
+| 9.3 | Two-pane search at ≤700px | Search as Protection/Compliance on a phone viewport | Single stacked column; opening a citation renders the source viewer *below* the answer card; no horizontal scrolling | ☐ |
+| 9.4 | Field mode at phone width | Search as Field Crew on a phone viewport | Single column, large tap targets, no horizontal overflow | ☐ |
+| 9.5 | No horizontal overflow | Any view at 390px and 768px, incl. with source pane open | `scrollWidth` never exceeds window width (verified in testing report) | ☐ |
+| 9.6 | Touch target sizing | Any phone-width view | Primary controls ≥ ~36–44px; small chips (citation chip) flagged as follow-up in the testing report | ☐ |
 
 ## 10. Cross-cutting & accessibility
 

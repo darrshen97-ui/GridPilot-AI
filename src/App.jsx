@@ -1,9 +1,12 @@
 import { useState, useMemo, useRef, useEffect } from "react";
+import { Menu } from "lucide-react";
 
 import { useTheme } from "./ThemeContext.jsx";
 import { ROLES } from "./roles.js";
 import { SEED_DOCS, visibleDocs } from "./data/seedDocs.js";
 import { retrieve, synthesize } from "./lib/retrieval.js";
+import { cleanText, clampLength, LIMITS } from "./lib/validate.js";
+import { useIsNarrow, useIsCompact } from "./hooks/useMediaQuery.js";
 
 import Styles from "./components/Styles.jsx";
 import Sidebar from "./components/Sidebar.jsx";
@@ -22,7 +25,10 @@ const TAB_TITLE = { search: "Search", library: "Library", upload: "Add source", 
  * ------------------------------------------------------------------ */
 
 export default function App() {
-  const { T } = useTheme();
+  const { T, radius } = useTheme();
+  const isNarrow = useIsNarrow();
+  const isCompact = useIsCompact();
+  const [navOpen, setNavOpen] = useState(false);
   const [role, setRole] = useState("protection");
   const [tab, setTab] = useState("search");
   const [docs, setDocs] = useState(SEED_DOCS);
@@ -39,7 +45,7 @@ export default function App() {
   const visible = useMemo(() => visibleDocs(docs, role), [docs, role]);
 
   const runQuery = (override) => {
-    const q = (typeof override === "string" ? override : query).trim();
+    const q = clampLength(cleanText(typeof override === "string" ? override : query), LIMITS.query);
     if (!q) return;
     const match = retrieve(q, visible);
     if (match.empty) return;
@@ -82,22 +88,42 @@ export default function App() {
       <Styles />
 
       <Sidebar role={role} setRole={changeRole} tab={tab} setTab={setTab}
-        flaggedCount={flaggedCount} visibleCount={visible.length} />
+        flaggedCount={flaggedCount} visibleCount={visible.length}
+        variant={isNarrow ? "drawer" : "static"}
+        open={isNarrow ? navOpen : true}
+        onClose={() => setNavOpen(false)} />
 
       <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }}>
         <div style={{
-          padding: "18px 28px 0", flexShrink: 0, display: "flex", alignItems: "baseline",
-          justifyContent: "space-between",
+          padding: isCompact ? "12px 16px 0" : "18px 28px 0", flexShrink: 0,
+          display: "flex", alignItems: "center", gap: 10, justifyContent: "space-between",
         }}>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 700, letterSpacing: -0.4, color: T.ink }}>
-            {TAB_TITLE[tab]}
-          </h1>
-          <span style={{ fontSize: 12.5, color: T.faint, fontWeight: 500 }}>
-            Viewing as <strong style={{ color: ROLES[role].color, fontWeight: 700 }}>{ROLES[role].label}</strong>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+            {isNarrow && (
+              <button className="gp-btn gp-focus" onClick={() => setNavOpen(true)} aria-label="Open navigation"
+                style={{
+                  width: 36, height: 36, borderRadius: radius.md, background: T.panel,
+                  border: `1px solid ${T.line}`, display: "flex", alignItems: "center",
+                  justifyContent: "center", color: T.ink, flexShrink: 0,
+                }}>
+                <Menu size={18} aria-hidden="true" />
+              </button>
+            )}
+            <h1 style={{
+              margin: 0, fontSize: isCompact ? 19 : 24, fontWeight: 700, letterSpacing: -0.4,
+              color: T.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+            }}>
+              {TAB_TITLE[tab]}
+            </h1>
+          </div>
+          <span style={{ fontSize: 12.5, color: T.faint, fontWeight: 500, flexShrink: 0 }}>
+            {isCompact
+              ? <strong style={{ color: ROLES[role].color, fontWeight: 700 }}>{ROLES[role].short}</strong>
+              : <>Viewing as <strong style={{ color: ROLES[role].color, fontWeight: 700 }}>{ROLES[role].label}</strong></>}
           </span>
         </div>
 
-        <div style={{ flex: 1, minHeight: 0, padding: "16px 28px 28px" }}>
+        <div style={{ flex: 1, minHeight: 0, padding: isCompact ? "12px 16px 16px" : "16px 28px 28px" }}>
           {tab === "search" && role === "field" && (
             <FieldSearch role={role} query={query} setQuery={setQuery} onRun={runQuery}
               result={result} loading={loading} feedback={result ? feedback[result.id] : null}

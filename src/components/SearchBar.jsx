@@ -1,5 +1,6 @@
 import { Search, ArrowRight } from "lucide-react";
 import { useTheme } from "../ThemeContext.jsx";
+import { LIMITS } from "../lib/validate.js";
 
 export default function SearchBar({ query, setQuery, onRun, roleColor, big }) {
   const { T, radius } = useTheme();
@@ -10,8 +11,9 @@ export default function SearchBar({ query, setQuery, onRun, roleColor, big }) {
       padding: big ? "6px 6px 6px 20px" : "4px 4px 4px 14px",
       boxShadow: T.shadowSm,
     }}>
-      <Search size={big ? 19 : 16} color={T.faint} style={{ flexShrink: 0 }} />
-      <input className="gp-focus" value={query}
+      <Search size={big ? 19 : 16} color={T.faint} style={{ flexShrink: 0 }} aria-hidden="true" />
+      <input className="gp-focus" value={query} type="search" aria-label="Ask a technical question"
+        maxLength={LIMITS.query}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && onRun()}
         placeholder="Ask a technical question..."

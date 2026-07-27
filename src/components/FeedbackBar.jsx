@@ -5,6 +5,7 @@ export default function FeedbackBar({ value, onVote }) {
   const { T, radius } = useTheme();
   const btn = (kind, Icon, on) => (
     <button className="gp-btn gp-focus" onClick={() => onVote(value === kind ? null : kind)}
+      aria-pressed={value === kind}
       title={kind === "up" ? "Answer was helpful" : "Answer needs work"}
       style={{
         display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 10px",
