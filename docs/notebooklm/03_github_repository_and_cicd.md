@@ -35,9 +35,13 @@ The three application commits (`8fb7ad2`, `bbe638b`, `da6ac3b`) predate the depl
 
 The three deployment commits were developed on a feature branch, `claude/aws-cli-setup-d89g0s`, and merged to `main` via **Pull Request #1** as a squash merge, producing commit `c0ec747`.
 
-**That merge is what triggered the first deployment.** Workflow run #2 on `main` completed with status `success`, and the Firebase Hosting console went from "Waiting for your first release" to "Deployed — Jul 31, 2026 3:11 PM".
+**That merge is what triggered the deployment.** In the Actions tab, the run to point at is:
 
-Worth noting on camera: the PR itself also ran the workflow (run #1, event `pull_request`), which is the preview-channel path rather than the live one.
+> ✅ **Deploy GridPilot AI to Firebase Hosting (#1)** — `Deploy to Firebase Hosting #2: Commit c0ec747 pushed by darrshen97-ui` — branch `main`, completed in **1m 15s**
+
+That is the live deployment. The Firebase Hosting console went from "Waiting for your first release" to "Deployed — Jul 31, 2026 3:11 PM" as a result.
+
+Narrate the green run on `main`. It is the one that produced the live site.
 
 ## How GitHub connects to the host
 

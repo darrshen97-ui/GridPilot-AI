@@ -107,12 +107,18 @@ The asset hash and byte count served in production match the local build exactly
 
 ## Cost and free-tier position
 
-| | Allowance | Actual usage |
+The **Usage** tab reports real figures for this site:
+
+| | Allowance | Actual (from console) |
 |---|---|---|
-| Storage | 10 GB | ~223 KB (0.002%) |
-| Data transfer | 360 MB/day | ~70 KB per cold-cache visit |
+| Storage | 10 GB | **68.21 KB current** — 0.0007% of the allowance |
+| Data transfer | 360 MB/day | **1.15 MB downloads, 7-day total** |
 | Custom domain + SSL | Included | — |
 | Payment method | **Not required** | — |
+
+Note the console's storage figure (68.21 KB) is well below the 222 KB raw bundle size, because the host stores and serves assets compressed — the same reason the build reports 68.86 KB gzipped.
+
+The Usage tab also carries a standing disclaimer worth reading aloud if it is on screen: *"These metrics are estimates (updated every 24 hours) and are not an accurate reflection of your bill."*
 
 360 MB/day divided by ~70 KB is roughly **5,100 first-time visits per day** before hitting the transfer limit — and that is the pessimistic figure, assuming every visitor arrives with an empty cache. Because hashed assets carry a one-year immutable cache header, returning visitors re-download almost nothing.
 
